@@ -1,5 +1,5 @@
 /**
- * Core Logic for Les Opticiens du Golfe - Admin System
+ * Core Logic for Central Optique - Admin System
  */
 
 const AdminApp = {

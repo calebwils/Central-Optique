@@ -5,44 +5,168 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Prise de besoin | Les Opticiens du Golfe</title>
+    <title>Bilan Visuel Personnalisé | Central Optique</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/src/style.css">
     <style>
-        .form-step {
-            margin-bottom: 40px;
+        :root {
+            --step-inactive: #E2E8F0;
+        }
+
+        .assessment-container {
+            max-width: 900px;
+            margin: 0 auto;
             background: var(--white);
-            padding: 30px;
-            border-radius: 15px;
-            box-shadow: var(--shadow);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            border: 1px solid rgba(209, 106, 139, 0.1);
         }
 
-        .form-step h3 {
-            margin-bottom: 20px;
+        /* Progress Bar */
+        .progress-container {
+            background: var(--bg-alt);
+            padding: 30px 40px;
+            border-bottom: 1px solid rgba(209, 106, 139, 0.05);
+        }
+
+        .progress-steps {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .progress-steps::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--step-inactive);
+            transform: translateY(-50%);
+            z-index: 1;
+        }
+
+        .step-indicator {
+            width: 40px;
+            height: 40px;
+            background: var(--white);
+            border: 2px solid var(--step-inactive);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+            font-weight: 700;
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+
+        .step-indicator.active {
+            border-color: var(--primary);
             color: var(--primary);
+            background: var(--white);
+            box-shadow: 0 0 15px rgba(209, 106, 139, 0.2);
         }
 
+        .step-indicator.completed {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: var(--white);
+        }
+
+        /* Form Steps */
+        .assessment-step {
+            padding: 60px 80px;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .assessment-step.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .step-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .step-header h2 {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .step-header p {
+            color: var(--text-muted);
+        }
+
+        /* Options Grid Enhancement */
         .options-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
             gap: 20px;
+            margin-bottom: 40px;
         }
 
         .option-card {
-            border: 2px solid #E2E8F0;
-            border-radius: 10px;
-            padding: 20px;
+            background: var(--white);
+            border: 2px solid var(--bg-alt);
+            border-radius: var(--radius-md);
+            padding: 30px 20px;
             text-align: center;
             cursor: pointer;
             transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
             position: relative;
         }
 
         .option-card:hover {
-            border-color: var(--secondary);
-            background: var(--bg-alt);
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .option-card.selected {
+            border-color: var(--primary);
+            background: var(--bg-light);
+            box-shadow: var(--shadow);
+        }
+
+        .option-icon {
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+        }
+
+        .option-card span {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .option-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin: 0;
         }
 
         .option-card input {
@@ -50,9 +174,73 @@
             opacity: 0;
         }
 
-        .option-card.selected {
-            border-color: var(--primary);
-            background: #ebf4ff;
+        /* Navigation Buttons */
+        .step-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid var(--bg-alt);
+        }
+
+        .btn-prev {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-prev:hover {
+            background: var(--bg-alt);
+        }
+
+        .btn-next {
+            background: var(--primary);
+            border: none;
+            color: var(--white);
+            padding: 12px 40px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-next:hover {
+            background: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* Summary View */
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px dashed var(--bg-alt);
+        }
+
+        .summary-label {
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .summary-value {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        @media (max-width: 768px) {
+            .assessment-step {
+                padding: 40px 20px;
+            }
+
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
@@ -62,7 +250,7 @@
     <nav class="navbar">
         <div class="container nav-content">
             <a href="/" class="logo">
-                <img src="/logo-new.jpg" alt="Les Opticiens du Golfe Logo" style="height: 60px; border-radius: 5px;">
+                <img src="/logo-central-optique.png" alt="Central Optique Logo">
             </a>
             <button class="menu-toggle" aria-label="Menu Toggle">
                 <span></span>
@@ -74,127 +262,187 @@
                 <li><a href="/a-propos.html">À propos</a></li>
                 <li><a href="/prise-de-besoin.html" class="active">Prise de besoin</a></li>
                 <li><a href="/contact.html">Contact</a></li>
+                <li><a href="/auth.html" style="color: var(--primary); font-weight: 700;">Connectez-vous</a></li>
                 <li class="mobile-only"><a href="/contact.html" class="cta-btn">Nous contacter</a></li>
             </ul>
             <a href="/contact.html" class="cta-btn desktop-only">Nous contacter</a>
         </div>
     </nav>
 
-    <main style="padding-top: 100px;">
-        <!-- Hero Header -->
-        <section class="page-header"
-            style="background: var(--primary); color: var(--white); text-align: center; padding: 60px 0;">
-            <div class="container">
-                <h1>Précisez votre besoin</h1>
-                <p style="opacity: 0.8;">Aidez-nous à mieux vous servir en répondant à ces 3 questions</p>
-            </div>
-        </section>
+    <main style="padding-top: 100px; padding-bottom: 80px; background: var(--bg-light); min-height: 100vh;">
+        <div class="container">
+            <div class="assessment-container">
+                <!-- Progress -->
+                <div class="progress-container">
+                    <div class="progress-steps">
+                        <div class="step-indicator active" data-step="1">1</div>
+                        <div class="step-indicator" data-step="2">2</div>
+                        <div class="step-indicator" data-step="3">3</div>
+                        <div class="step-indicator" data-step="4">4</div>
+                    </div>
+                </div>
 
-        <section class="form-section">
-            <div class="container" style="max-width: 800px;">
                 <form id="besoin-form">
-                    <!-- Question 1 -->
-                    <div class="form-step">
-                        <h3>1. Quel type de produit ou service recherchez-vous ?</h3>
+                    <!-- Step 1: Mood/Style -->
+                    <div class="assessment-step active" id="step-1">
+                        <div class="step-header">
+                            <h2>Quel est votre profil ?</h2>
+                            <p>Dites-nous ce qui compte le plus pour vous aujourd'hui.</p>
+                        </div>
                         <div class="options-grid">
                             <label class="option-card">
-                                <input type="radio" name="service" value="Lunettes de vue" required>
-                                <span>Lunettes de vue</span>
+                                <input type="radio" name="profile" value="Style" required>
+                                <div class="option-icon">✨</div>
+                                <span>Style & Tendance</span>
+                                <p>Je cherche des lunettes qui affirment ma personnalité.</p>
                             </label>
                             <label class="option-card">
-                                <input type="radio" name="service" value="Lunettes de soleil">
-                                <span>Lunettes de soleil</span>
+                                <input type="radio" name="profile" value="Performance">
+                                <div class="option-icon">🚀</div>
+                                <span>High-Tech & Sport</span>
+                                <p>Je privilégie le confort, la légèreté et la solidité.</p>
                             </label>
                             <label class="option-card">
-                                <input type="radio" name="service" value="Lentilles de contact">
-                                <span>Lentilles de contact</span>
+                                <input type="radio" name="profile" value="Sante">
+                                <div class="option-icon">🩺</div>
+                                <span>Santé Visuelle</span>
+                                <p>Ma priorité est une correction parfaite et le repos des yeux.</p>
                             </label>
-                            <label class="option-card">
-                                <input type="radio" name="service" value="Consultation">
-                                <span>Consultation optométrique</span>
-                            </label>
-                            <label class="option-card">
-                                <input type="radio" name="service" value="Reparation">
-                                <span>Réparation / Entretien</span>
-                            </label>
-                            <label class="option-card">
-                                <input type="radio" name="service" value="Autre">
-                                <span>Autre</span>
-                            </label>
+                        </div>
+                        <div class="step-nav">
+                            <div></div>
+                            <button type="button" class="btn-next" onclick="nextStep(1)">Continuer</button>
                         </div>
                     </div>
 
-                    <!-- Question 2 -->
-                    <div class="form-step">
-                        <h3>2. Quelle est votre principale préoccupation ?</h3>
+                    <!-- Step 2: Symptoms -->
+                    <div class="assessment-step" id="step-2">
+                        <div class="step-header">
+                            <h2>Comment vous sentez-vous ?</h2>
+                            <p>Ressentez-vous l'un de ces symptômes ? (Plusieurs choix possibles)</p>
+                        </div>
                         <div class="options-grid">
                             <label class="option-card">
-                                <input type="radio" name="concern" value="Correction" required>
-                                <span>Correction de la vue</span>
+                                <input type="checkbox" name="symptoms" value="Flou Loin">
+                                <div class="option-icon">👓</div>
+                                <span>Vision floue au loin</span>
+                                <p>Difficulté à lire les panneaux ou à voir la TV.</p>
                             </label>
                             <label class="option-card">
-                                <input type="radio" name="concern" value="Protection">
-                                <span>Protection solaire</span>
+                                <input type="checkbox" name="symptoms" value="Flou Pres">
+                                <div class="option-icon">📖</div>
+                                <span>Vision floue de près</span>
+                                <p>Besoin d'éloigner votre smartphone pour lire.</p>
                             </label>
                             <label class="option-card">
-                                <input type="radio" name="concern" value="Confort">
-                                <span>Confort et ajustement</span>
+                                <input type="checkbox" name="symptoms" value="Fatigue">
+                                <div class="option-icon">💻</div>
+                                <span>Fatigue numérique</span>
+                                <p>Yeux secs ou irrités après le travail sur écran.</p>
                             </label>
                             <label class="option-card">
-                                <input type="radio" name="concern" value="Esthetique">
-                                <span>Esthétique et style</span>
+                                <input type="checkbox" name="symptoms" value="Maux Tete">
+                                <div class="option-icon">💆‍♂️</div>
+                                <span>Maux de tête</span>
+                                <p>Douleurs régulières après un effort visuel.</p>
                             </label>
-                            <label class="option-card">
-                                <input type="radio" name="concern" value="Autre">
-                                <span>Autre</span>
-                            </label>
+                        </div>
+                        <div class="step-nav">
+                            <button type="button" class="btn-prev" onclick="prevStep(2)">Retour</button>
+                            <button type="button" class="btn-next" onclick="nextStep(2)">Continuer</button>
                         </div>
                     </div>
 
-                    <!-- Question 3 -->
-                    <div class="form-step">
-                        <h3>3. Quel budget envisagez-vous ?</h3>
+                    <!-- Step 3: Product Interest -->
+                    <div class="assessment-step" id="step-3">
+                        <div class="step-header">
+                            <h2>Le produit idéal ?</h2>
+                            <p>Quel type de solution envisagez-vous ?</p>
+                        </div>
                         <div class="options-grid">
                             <label class="option-card">
-                                <input type="radio" name="budget" value="Entree" required>
-                                <span>Entrée de gamme</span>
+                                <input type="radio" name="product" value="Lunettes Vue" required>
+                                <div class="option-icon">🤓</div>
+                                <span>Lunettes de Vue</span>
                             </label>
                             <label class="option-card">
-                                <input type="radio" name="budget" value="Moyenne">
-                                <span>Moyenne gamme</span>
+                                <input type="radio" name="product" value="Solaire">
+                                <div class="option-icon">🕶️</div>
+                                <span>Solaires</span>
                             </label>
                             <label class="option-card">
-                                <input type="radio" name="budget" value="Haut">
-                                <span>Haut de gamme / Marques</span>
+                                <input type="radio" name="product" value="Lentilles">
+                                <div class="option-icon">👁️</div>
+                                <span>Lentilles</span>
                             </label>
+                            <label class="option-card">
+                                <input type="radio" name="product" value="Checkup">
+                                <div class="option-icon">📋</div>
+                                <span>Examen de la vue</span>
+                            </label>
+                        </div>
+                        <div class="step-nav">
+                            <button type="button" class="btn-prev" onclick="prevStep(3)">Retour</button>
+                            <button type="button" class="btn-next" onclick="nextStep(3)">Voir le résumé</button>
                         </div>
                     </div>
 
-                    <div style="text-align: center; margin-top: 40px;">
-                        <button type="submit" class="cta-btn"
-                            style="border: none; padding: 1.2rem 4rem; cursor: pointer; font-size: 1.1rem;">Envoyer ma
-                            demande</button>
+                    <!-- Step 4: Summary & Contact -->
+                    <div class="assessment-step" id="step-4">
+                        <div class="step-header">
+                            <h2>Finalisons votre demande</h2>
+                            <p>Voici un aperçu de vos besoins. Laissez-nous vos coordonnées pour un conseil sur-mesure.
+                            </p>
+                        </div>
+
+                        <div
+                            style="background: var(--bg-alt); padding: 25px; border-radius: 15px; margin-bottom: 30px;">
+                            <div class="summary-item">
+                                <span class="summary-label">Mon Profil :</span>
+                                <span class="summary-value" id="sum-profile">-</span>
+                            </div>
+                            <div class="summary-item" style="border:none">
+                                <span class="summary-label">Mon Projet :</span>
+                                <span class="summary-value" id="sum-product">-</span>
+                            </div>
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+                            <div class="form-group" style="margin-bottom:0">
+                                <label style="display:block; margin-bottom:8px; font-weight:600">Nom Complet</label>
+                                <input type="text" name="client_name" placeholder="Ex: Jean Dupont" required
+                                    style="width:100%; padding:12px; border:2px solid var(--bg-alt); border-radius:10px;">
+                            </div>
+                            <div class="form-group" style="margin-bottom:0">
+                                <label style="display:block; margin-bottom:8px; font-weight:600">Téléphone</label>
+                                <input type="tel" name="client_phone" placeholder="Ex: +229 01..." required
+                                    style="width:100%; padding:12px; border:2px solid var(--bg-alt); border-radius:10px;">
+                            </div>
+                        </div>
+
+                        <div class="step-nav">
+                            <button type="button" class="btn-prev" onclick="prevStep(4)">Modifier</button>
+                            <button type="submit" class="btn-next">Envoyer ma demande</button>
+                        </div>
                     </div>
                 </form>
             </div>
-        </section>
+        </div>
     </main>
 
     <!-- Footer -->
     <footer>
         <div class="container footer-content">
             <div class="footer-section">
-                <img src="/logo-new.jpg" alt="Les Opticiens du Golfe Logo"
-                    style="height: 60px; border-radius: 5px; margin-bottom: 15px;">
-                <h3 style="color: var(--white);">Les Opticiens du Golfe</h3>
+                <img src="/logo-central-optique.png" alt="Central Optique Logo">
+                <h3 class="footer-brand">Central Optique</h3>
                 <p>Votre partenaire de confiance pour une vision claire et protégée à Cotonou.</p>
             </div>
             <div class="footer-section">
                 <h3>Contact</h3>
-                <p>148-149 Avleke – Codji</p>
-                <p>Gbedokpo, Cotonou – Bénin</p>
-                <p>+229 01 67 96 19 19</p>
-                <p>+229 01 61 63 10 10</p>
+                <p>Rue 30 5.119 Guikomey</p>
+                <p>Cotonou, Benin</p>
+                <p>+229 01 69 19 40 40</p>
             </div>
             <div class="footer-section">
                 <h3>Horaires</h3>
@@ -204,30 +452,84 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2026 Les Opticiens du Golfe – Tous droits réservés</p>
+            <p>&copy; 2026 Central Optique – Tous droits réservés</p>
         </div>
     </footer>
 
     <script type="module" src="/src/main.js"></script>
     <script>
-        // Add visual feedback for selected options
-        document.querySelectorAll('.option-card input').forEach(input => {
-            input.addEventListener('change', (e) => {
-                const name = e.target.name;
-                document.querySelectorAll(`input[name="${name}"]`).forEach(i => {
-                    i.parentElement.classList.remove('selected');
-                });
-                if (e.target.checked) {
-                    e.target.parentElement.classList.add('selected');
+        // Form Logic
+        let currentStep = 1;
+        const form = document.getElementById('besoin-form');
+
+        function updateProgress() {
+            document.querySelectorAll('.step-indicator').forEach(indicator => {
+                const step = parseInt(indicator.dataset.step);
+                indicator.classList.remove('active', 'completed');
+                if (step < currentStep) indicator.classList.add('completed');
+                if (step === currentStep) indicator.classList.add('active');
+            });
+        }
+
+        window.nextStep = function (step) {
+            // Basic validation
+            const currentSection = document.getElementById(`step-${step}`);
+            const inputs = currentSection.querySelectorAll('input[required]');
+            let valid = true;
+            inputs.forEach(input => {
+                if (input.type === 'radio') {
+                    const name = input.name;
+                    if (!currentSection.querySelector(`input[name="${name}"]:checked`)) valid = false;
                 }
             });
+
+            if (!valid) {
+                alert('Veuillez sélectionner une option pour continuer.');
+                return;
+            }
+
+            if (step === 3) {
+                // Prepare summary
+                const profile = form.querySelector('input[name="profile"]:checked').value;
+                const product = form.querySelector('input[name="product"]:checked').value;
+                document.getElementById('sum-profile').textContent = profile;
+                document.getElementById('sum-product').textContent = product;
+            }
+
+            currentSection.classList.remove('active');
+            currentStep++;
+            document.getElementById(`step-${currentStep}`).classList.add('active');
+            updateProgress();
+            window.scrollTo(0, 0);
+        };
+
+        window.prevStep = function (step) {
+            document.getElementById(`step-${step}`).classList.remove('active');
+            currentStep--;
+            document.getElementById(`step-${currentStep}`).classList.add('active');
+            updateProgress();
+            window.scrollTo(0, 0);
+        };
+
+        // Radio/Checkbox Style Toggle
+        form.addEventListener('change', (e) => {
+            if (e.target.type === 'radio') {
+                const name = e.target.name;
+                const section = e.target.closest('.assessment-step');
+                section.querySelectorAll(`input[name="${name}"]`).forEach(i => {
+                    i.parentElement.classList.remove('selected');
+                });
+                e.target.parentElement.classList.add('selected');
+            } else if (e.target.type === 'checkbox') {
+                if (e.target.checked) e.target.parentElement.classList.add('selected');
+                else e.target.parentElement.classList.remove('selected');
+            }
         });
 
-        document.getElementById('besoin-form').addEventListener('submit', (e) => {
+        form.addEventListener('submit', (e) => {
             e.preventDefault();
-            alert('Merci ! Votre demande a été reçue. Nous vous contacterons très prochainement.');
-            e.target.reset();
-            document.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
+            alert('Félicitations ! Votre bilan visuel a été envoyé avec succès. Un opticien de Central Optique vous contactera dans les prochaines 24h.');
+            window.location.href = '/index.html';
         });
     </script>
 </body>
