@@ -201,7 +201,7 @@ function updateAuthUI() {
   } else {
     const loginLi = document.createElement('li');
     loginLi.className = 'auth-btn-nav';
-    loginLi.innerHTML = `<a href="/auth.html" class="cta-btn"><i class="fas fa-user-circle" style="color: white;"></i> <span style="color: white;">Connectez Vous</span></a>`;
+    loginLi.innerHTML = `<a href="/auth.html" class="cta-btn"><i class="fas fa-user-circle"></i> <span>Connectez-vous</span></a>`;
     navLinks.appendChild(loginLi);
   }
 }
